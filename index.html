@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подбор настольной игры для компании</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Подбор настольной игры</h1>
+
+    <section class="card server-box">
+      <label for="server-url">Адрес сервера API:</label>
+      <div class="row">
+        <input type="text" id="server-url" placeholder="http://localhost:8000" />
+        <button id="save-url-btn" type="button">Сохранить и проверить</button>
+      </div>
+      <p id="server-status" class="status">Укажите адрес сервера (например, http://localhost:8000)</p>
+    </section>
+
+    <section class="card">
+      <h2>Подобрать игру для компании</h2>
+      <form id="recommend-form" class="grid">
+        <input type="number" id="players" min="1" placeholder="Кол-во игроков (напр. 4)" />
+        <input type="text" id="genre" placeholder="Жанр (напр. вечериночная)" />
+        <input type="number" id="max-duration" min="5" placeholder="Макс. время (мин)" />
+        <input type="text" id="difficulty" placeholder="Сложность (лёгкая/средняя)" />
+        <button type="submit">Подобрать игры</button>
+        <button type="button" id="random-btn" class="secondary">Случайная игра</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row space-between">
+        <h2>Список игр</h2>
+        <button type="button" id="load-all-btn" class="secondary">Показать все</button>
+      </div>
+      <div id="games-list" class="games-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Добавить новую игру</h2>
+      <form id="add-game-form" class="grid">
+        <input type="text" id="new-title" required placeholder="Название игры" />
+        <input type="text" id="new-genre" required placeholder="Жанр" />
+        <input type="number" id="new-min" required min="1" placeholder="Мин. игроков" />
+        <input type="number" id="new-max" required min="1" placeholder="Макс. игроков" />
+        <input type="number" id="new-duration" required min="5" placeholder="Время партии (мин)" />
+        <input type="text" id="new-difficulty" required placeholder="Сложность" />
+        <button type="submit">Добавить в каталог</button>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
